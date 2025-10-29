@@ -57,34 +57,41 @@ app.get('/', (req, res) => {
         </style>
       </head>
       <body>
-        <h1>🚀 TTBoost Relay Server</h1>
-        <p>WebSocket relay server для системы интерактивных оверлеев TTBoost</p>
+        <div style="text-align: center; margin-bottom: 30px;">
+          <h1 style="font-size: 48px; margin-bottom: 10px;">🚀 TTBoost Relay</h1>
+          <p style="font-size: 18px; color: #94a3b8;">WebSocket сервер для интерактивных оверлеев</p>
+        </div>
         
         <div class="stats">
-          <h2>📊 Статус</h2>
+          <h2>📊 Статус сервера</h2>
           <div class="stat-item">
-            <span>Активных сессий:</span>
+            <span>🔗 Активных сессий:</span>
             <span class="value">${sessions.size}</span>
           </div>
           <div class="stat-item">
-            <span>WebSocket подключений:</span>
+            <span>🌐 WebSocket подключений:</span>
             <span class="value">${wss.clients.size}</span>
           </div>
           <div class="stat-item">
-            <span>Время работы:</span>
-            <span class="value">${process.uptime().toFixed(0)}s</span>
+            <span>⏱️ Время работы:</span>
+            <span class="value">${Math.floor(process.uptime() / 60)}m ${Math.floor(process.uptime() % 60)}s</span>
+          </div>
+          <div class="stat-item">
+            <span>✅ Статус:</span>
+            <span class="value">Online</span>
           </div>
         </div>
 
-        <h2>🔌 Использование</h2>
+        <h2>🔌 Эндпоинты подключения</h2>
         <p><strong>Desktop приложение:</strong></p>
         <code>wss://relay.ttboost.pro?session=SESSION_ID&type=desktop</code>
         
         <p><strong>Overlay страница:</strong></p>
         <code>wss://relay.ttboost.pro?session=SESSION_ID&type=overlay</code>
 
-        <p style="margin-top: 40px; color: #64748b; font-size: 14px;">
-          Made with ❤️ by TTBoost Team
+        <p style="margin-top: 50px; color: #64748b; font-size: 14px; text-align: center; padding-top: 20px; border-top: 1px solid #334155;">
+          Разработано <span style="color: #8b5cf6; font-weight: 600;">Mr.Jin</span> для проекта <span style="color: #3b82f6; font-weight: 600;">TTBoost</span><br>
+          <span style="font-size: 12px; color: #475569;">© 2025 TTBoost. Relay Server v1.0</span>
         </p>
       </body>
     </html>
